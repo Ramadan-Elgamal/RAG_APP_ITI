@@ -1,0 +1,29 @@
+{
+  "name": "rag-ui",
+  "version": "1.0.0",
+  "description": "Modern UI for RAG document Q&A system",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "rag",
+    "retrieval-augmented-generation",
+    "chatbot",
+    "openai",
+    "chromadb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/textsplitters": "^1.0.1",
+    "chromadb": "^1.5.3",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

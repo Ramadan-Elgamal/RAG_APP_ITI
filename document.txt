@@ -1,0 +1,127 @@
+# Operating System Basics
+
+## What is an Operating System?
+
+An operating system (OS) is a software system that manages computer hardware and software resources. It acts as an intermediary between the user and the computer hardware. The OS provides a platform for running applications and manages the allocation of resources such as CPU time, memory, disk space, and peripherals like printers and scanners.
+
+## Key Functions of an Operating System
+
+### 1. Resource Management
+The OS manages all hardware resources including the CPU, memory (RAM), disk storage, and peripheral devices. It ensures that applications get the resources they need while preventing conflicts and avoiding resource waste.
+
+### 2. Process Management
+The OS manages the execution of programs (processes). It handles process creation, scheduling, and termination. Modern operating systems support multitasking, allowing multiple processes to run concurrently.
+
+### 3. Memory Management
+The OS allocates and deallocates memory to processes. It uses techniques like virtual memory to allow programs to use more memory than physically available by swapping data between RAM and disk.
+
+### 4. File System Management
+The OS provides a file system that allows users and programs to store, organize, and retrieve files. It manages file creation, deletion, reading, and writing operations.
+
+### 5. Device Management
+The OS manages communication with hardware devices through device drivers. It handles input/output operations and manages peripherals like keyboards, mice, printers, and network cards.
+
+### 6. Security and Access Control
+The OS provides security features including user authentication, access control, and data protection. It prevents unauthorized access to files and system resources.
+
+## Types of Operating Systems
+
+### Batch Operating Systems
+Early OS that processed jobs in batches. Good for situations where input is similar and output is desired at a later time.
+
+### Real-Time Operating Systems
+Designed to serve real-time applications that process data as it comes in. Requires guaranteed response times.
+
+### Time-Sharing Operating Systems
+Allows multiple users to share a single computer system concurrently. Each user gets a slice of CPU time.
+
+### Distributed Operating Systems
+OS designed to manage a group of autonomous computers and make them appear as a single cohesive system.
+
+### Network Operating Systems
+Designed to maintain and manage network nodes and peripheral devices connected through a network.
+
+### Mobile Operating Systems
+OS designed for mobile devices like smartphones and tablets with limited resources.
+
+## Common Operating Systems
+
+- **Windows**: Developed by Microsoft, widely used for personal computers
+- **macOS**: Apple's operating system for Mac computers
+- **Linux**: Open-source OS based on Unix, popular for servers and development
+- **iOS**: Apple's operating system for iPhones and iPads
+- **Android**: Google's operating system for mobile devices
+- **Unix**: Original OS that influenced many modern operating systems
+
+## File System Hierarchy (Linux/Unix)
+
+The root directory is '/', and all other directories branch from it:
+
+- `/bin` - Essential command binaries
+- `/boot` - Boot files and kernel
+- `/dev` - Device files
+- `/etc` - Configuration files
+- `/home` - User home directories
+- `/lib` - System libraries
+- `/opt` - Optional software packages
+- `/root` - Root user's home directory
+- `/tmp` - Temporary files
+- `/usr` - User programs and data
+- `/var` - Variable data
+- `/proc` - Process information
+
+## Process Management
+
+A process is an instance of a program in execution. The OS manages processes using:
+
+- **Process ID (PID)**: Unique identifier for each process
+- **Priority**: Determines which process gets CPU time first
+- **State**: Running, Waiting, Ready, or Terminated
+- **Context**: CPU state, memory maps, and open files
+
+## Memory Hierarchy
+
+1. **Registers** - Fastest, smallest, in CPU
+2. **Cache** - Fast memory, sits between CPU and RAM
+3. **RAM** - Main memory, volatile
+4. **Secondary Storage** - Hard drive, SSD, permanent storage
+
+## System Calls
+
+System calls are the interface between user programs and the OS kernel. They allow programs to request operations that require higher privilege levels. Common system calls include:
+
+- `open()` - Open a file
+- `read()` - Read from a file
+- `write()` - Write to a file
+- `fork()` - Create a new process
+- `exec()` - Execute a program
+- `exit()` - Terminate a process
+- `wait()` - Wait for a child process
+
+## Deadlock
+
+A deadlock occurs when two or more processes cannot proceed because each is waiting for the other to release a resource. The four conditions for deadlock are:
+
+1. **Mutual Exclusion** - Resource cannot be shared
+2. **Hold and Wait** - Process holds resources while waiting for others
+3. **No Preemption** - Resources cannot be forcibly taken away
+4. **Circular Wait** - Circular chain of processes waiting for resources
+
+## Virtual Memory
+
+Virtual memory allows the OS to use disk space as an extension of RAM. This enables:
+- Running programs larger than physical memory
+- Isolating processes from each other
+- Providing protection against buffer overflows
+
+Paging and segmentation are common techniques for implementing virtual memory.
+
+## Shell and Command Interpreter
+
+The shell is a command interpreter that allows users to interact with the OS. Popular shells include:
+
+- **Bash** - Bourne Again Shell (most common on Linux)
+- **Zsh** - Z Shell (popular on macOS)
+- **PowerShell** - Modern shell for Windows
+
+The shell allows users to run commands, execute scripts, and manage files through a text interface.
