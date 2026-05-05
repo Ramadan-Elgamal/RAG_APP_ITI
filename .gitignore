@@ -13,6 +13,9 @@ hash_doc
 .DS_Store
 *.log
 
+# Uploads
+uploads/
+
 # IDE
 .vscode/
 .idea/

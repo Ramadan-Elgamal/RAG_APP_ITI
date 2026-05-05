@@ -28,6 +28,32 @@
             Intelligent search powered by AI embeddings and retrieval
             augmentation
           </p>
+
+          <!-- File Upload Section -->
+          <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+              <input
+                type="file"
+                id="fileInput"
+                class="file-input hidden"
+                accept=".txt,.pdf,.md,.doc,.docx"
+              />
+              <div class="upload-content">
+                <div class="upload-icon">📄</div>
+                <h3 class="upload-title">Upload your document</h3>
+                <p class="upload-text">
+                  Drag and drop or click to select a file
+                </p>
+                <p class="upload-hint">Supports .txt, .pdf, .md, .doc, .docx</p>
+              </div>
+            </div>
+            <div id="uploadProgress" class="upload-progress hidden">
+              <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+              </div>
+              <p id="uploadStatus" class="progress-text">Uploading...</p>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -6,12 +6,50 @@ import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import "dotenv/config";
 import { ChromaClient } from "chromadb";
 import crypto from "crypto";
+import multer from "multer";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 app.use(express.static(path.join(__dirname, "public")));
-app.use(express.json());
+app.use(express.json({ limit: "50mb" }));
+
+// =================== Multer Setup ===================
+const uploadDir = path.join(__dirname, "uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    cb(null, "document.txt");
+  },
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 50 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = [
+      "text/plain",
+      "application/pdf",
+      "text/markdown",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ];
+    if (
+      allowedTypes.includes(file.mimetype) ||
+      file.originalname.endsWith(".txt")
+    ) {
+      cb(null, true);
+    } else {
+      cb(new Error("Invalid file type"));
+    }
+  },
+});
 
 // =================== Check for the environment variable ==================
 if (!process.env.OPENAI_API_KEY) {
@@ -60,12 +98,12 @@ async function initializeCollection() {
 }
 
 // ================= Index Document ===================
-async function indexDocument() {
+async function indexDocument(customFilePath = null) {
   const hashPath = "./hash_doc";
-  const filePath = "./document.txt";
+  const filePath = customFilePath || path.join(uploadDir, "document.txt");
 
   if (!fs.existsSync(filePath)) {
-    throw new Error("document.txt not found");
+    throw new Error("Document file not found. Please upload a file first.");
   }
 
   const fileContent = fs.readFileSync(filePath, "utf8");
@@ -239,6 +277,54 @@ app.post("/api/initialize", async (req, res) => {
     res.json({ success: true, ...result });
   } catch (error) {
     console.error("Initialization error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// File upload endpoint
+app.post("/api/upload", upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res
+        .status(400)
+        .json({ success: false, error: "No file uploaded" });
+    }
+
+    // Reinitialize collection if needed
+    if (!collection) {
+      await initializeCollection();
+    }
+
+    // Index the uploaded file
+    const result = await indexDocument();
+
+    res.json({
+      success: true,
+      message: "File uploaded and indexed successfully",
+      fileName: req.file.originalname,
+      ...result,
+    });
+  } catch (error) {
+    console.error("File upload error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Reindex endpoint
+app.post("/api/reindex", async (req, res) => {
+  try {
+    if (!collection) {
+      await initializeCollection();
+    }
+
+    const result = await indexDocument();
+    res.json({
+      success: true,
+      message: "Document reindexed successfully",
+      ...result,
+    });
+  } catch (error) {
+    console.error("Reindex error:", error);
     res.status(500).json({ success: false, error: error.message });
   }
 });
